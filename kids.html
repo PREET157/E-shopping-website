@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav id="navbar">
+    <a href="./main1.html">Home</a>
+    <a href="./Men.html">Men</a>
+    <a href="./Women.html">Women</a>
+    <a href="./kids.html">Kids</a>
+    <a href="./aboutus.html">About Us</a>
+
+    <!-- Buttons to hide/show -->
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="sign up.html" id="signupBtn">Sign Up</a>
+    <a href="#" id="logoutBtn" onclick="logout()">Logout</a>
+</nav>
+    <marquee behavior="scroll" direction="left">🔥 Flash Sale! Get 50% OFF on all Electronics — Today Only! 🔥</marquee>
+        <!-- search box  -->
+       <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <input type="submit" value="Search">
+
+          <!-- User Links and Cart -->
+            <div class="user-links">
+                <a href="#" class="user-link">
+                    Hello, Sign In<br>
+                    <strong>Accounts & Lists</strong>
+                </a>
+                <a href="#" class="user-link">
+                    Returns<br>
+                    <strong>& Orders</strong>
+                </a>
+                <a href="#" class="cart-link">
+                   
+                    Cart
+                </a>
+            </div>
+        </div>
+    </div>
+ <!-- ==================== KIDS PRODUCT SECTIONS ==================== -->
+
+  <section class="product-section">
+    <h2>👕 Boys’ Collection</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1691367782355-549e5ae4d484?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2lkcyUyMHRzaGlydHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Printed T-Shirt - ₹599</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1723795390085-4819b8c1d2f2?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=437" alt="">
+        <p>Casual Shorts - ₹499</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1675183713626-81e6de4552e1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8a2lkcyUyMGphY2tldHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Denim Jacket - ₹899</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1669644856868-6613f6683346?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8a2lkcyUyMHNob2VzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Sports Shoes - ₹999</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h2>👗 Girls’ Collection</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1590683673326-dda957aa8e81?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fGZsb3JhbCUyMGRyZXNzZXN8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Floral Dress - ₹799</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1440288736878-766bd5839edb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8Y2hpbGR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Party Frock - ₹1,099</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1665455301909-7980cd9060cb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8Y2hpbGQlMjB0b3B8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Casual Top - ₹599</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1678192568444-78b428b7cd1a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8Y2hpbGQlMjBzaG9lc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Colorful Sneakers - ₹899</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 E-Shopping Website | All Rights Reserved.</p>
+  </footer>
+    
+<script>
+function updateNavbar() {
+    let loggedIn = localStorage.getItem("isLoggedIn");
+
+    let loginBtn = document.getElementById("loginBtn");
+    let signupBtn = document.getElementById("signupBtn");
+    let logoutBtn = document.getElementById("logoutBtn");
+
+    if (loggedIn === "true") {
+        // ✅ User logged in → hide login/signup
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+    } else {
+        // ✅ User logged out → show login/signup
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+    }
+}
+
+window.onload = updateNavbar;
+
+// ✅ Logout function
+function logout() {
+    localStorage.removeItem("isLoggedIn");
+    alert("Logged out!");
+    window.location.href = "login.html";
+}
+</script>
+
+
+</body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="./main1.html">Home</a>
+        <a href="./Men.html">Men</a>
+        <a href="./Women.html">Women</a>
+        <a href="./Electronics.html">Electronics</a>
+        <a href="./furniture.html">Furniture</a>
+        <a href="./contactus.html">Contact Us</a>
+        <a href="./login.html">Login</a>
+    </nav>
+    <marquee behavior="scroll" direction="left">🔥 Flash Sale! Get 50% OFF on all Electronics — Today Only! 🔥</marquee>
+        <!-- search box  -->
+       <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <input type="submit" value="Search">
+
+          <!-- User Links and Cart -->
+            <div class="user-links">
+                <a href="#" class="user-link">
+                    Hello, Sign In<br>
+                    <strong>Accounts & Lists</strong>
+                </a>
+                <a href="#" class="user-link">
+                    Returns<br>
+                    <strong>& Orders</strong>
+                </a>
+                <a href="#" class="cart-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    Cart
+                </a>
+            </div>
+        </div>
+    </div>
+ <!-- ==================== KIDS PRODUCT SECTIONS ==================== -->
+
+  <section class="product-section">
+    <h2>👕 Boys’ Collection</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1691367782355-549e5ae4d484?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8a2lkcyUyMHRzaGlydHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Printed T-Shirt - ₹599</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1723795390085-4819b8c1d2f2?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=437" alt="">
+        <p>Casual Shorts - ₹499</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1675183713626-81e6de4552e1?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8a2lkcyUyMGphY2tldHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Denim Jacket - ₹899</p>
+      </div>
+      <div class="product">
+        <img src="https://plus.unsplash.com/premium_photo-1669644856868-6613f6683346?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8a2lkcyUyMHNob2VzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="">
+        <p>Sports Shoes - ₹999</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h2>👗 Girls’ Collection</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1604363030841-932b93f4e1a6?w=600" alt="">
+        <p>Floral Dress - ₹799</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1602874801009-3e0d63c9c907?w=600" alt="">
+        <p>Party Frock - ₹1,099</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1620012253232-3e83465c5df5?w=600" alt="">
+        <p>Casual Top - ₹599</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?w=600" alt="">
+        <p>Colorful Sneakers - ₹899</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-section">
+    <h2>🎒 Accessories & Toys</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1585386959984-a41552231693?w=600" alt="">
+        <p>School Bag - ₹699</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600" alt="">
+        <p>Toy Car - ₹499</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1610018556065-4739f7b2d868?w=600" alt="">
+        <p>Teddy Bear - ₹599</p>
+      </div>
+      <div class="product">
+        <img src="https://images.unsplash.com/photo-1578894381163-e72c17f2c61c?w=600" alt="">
+        <p>Kids Watch - ₹399</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 ShopEase | Designed by Manish Kumar | Kids Section</p>
+  </footer>
+    
+
+</body>
+
+</html>

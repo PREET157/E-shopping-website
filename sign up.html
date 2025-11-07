@@ -1,0 +1,179 @@
+
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Sign Up Form</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form {
+      background-color: #e0e0e0;
+      max-width: 400px;
+      margin: 60px auto;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    form h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      background-color: #fafafa;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #555;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .error {
+      color: #b30000;
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ✅ FIXED NAVBAR -->
+  <nav id="navbar">
+    <a href="./main1.html">Home</a>
+    <a href="./Men.html">Men</a>
+    <a href="./Women.html">Women</a>
+    <a href="./kids.html">Kids</a>
+    <a href="./aboutus.html">About Us</a>
+
+    <!-- Buttons to hide/show -->
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="sign up.html" id="signupBtn">Sign Up</a>
+    <a href="#" id="logoutBtn" onclick="logout()">Logout</a>
+</nav>
+
+  <form id="signupForm">
+    <h2>Sign Up</h2>
+
+    <label>Username:</label>
+    <input type="text" id="username">
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Password:</label>
+    <input type="password" id="password">
+
+    <label>Confirm Password:</label>
+    <input type="password" id="confirmPassword">
+
+    <div id="errorMsg" class="error"></div>
+
+    <input type="submit" value="Register">
+  </form>
+
+  <script>
+
+    /* ✅ Navbar login/logout hide-show */
+    function updateNavbar() {
+      let loggedIn = localStorage.getItem("isLoggedIn");
+
+      let loginBtn = document.getElementById("loginBtn");
+      let signupBtn = document.getElementById("signupBtn");
+      let logoutBtn = document.getElementById("logoutBtn");
+
+      if (loggedIn === "true") {
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+      } else {
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+      }
+    }
+
+    window.onload = updateNavbar;
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      alert("Logged out!");
+      window.location.href = "login.html";
+    }
+
+
+    /* ✅ Sign Up Validation */
+    document.getElementById('signupForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+    if (username === "" || email === "" || password==="") {
+        errorMsg.textContent = "Please fill all fields!";
+        return false;
+    }
+      const usernamePattern = /^[A-Za-z]+$/;
+
+      if (!usernamePattern.test(username)) {
+        errorMsg.textContent = 'Username should contain only alphabets.';
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        errorMsg.textContent = 'Enter a valid email address.';
+        return;
+      }
+
+      if (password.length < 6) {
+        errorMsg.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorMsg.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      // ✅ Store user data in localStorage
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPassword", password);
+      localStorage.setItem("userName", username);
+
+      alert('Sign Up Successful!');
+      window.location.href = "login.html";
+    });
+  </script>
+
+</body>
+
+</html>

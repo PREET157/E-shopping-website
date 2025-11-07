@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 50px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      background-color: #ffcc00;
+      color: black;
+      border-radius: 5px;
+    }
+
+    .about-section {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-section h2 {
+      text-align: center;
+      color: #7f8285;
+      margin-bottom: 20px;
+    }
+
+    .about-section p {
+      line-height: 1.6;
+      font-size: 16px;
+    }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav id="navbar" style="padding: 20PX;">
+    <a href="./main1.html" style="padding-left: 220PX;">Home</a>
+    <a href="./Men.html">Men</a>
+    <a href="./Women.html">Women</a>
+    <a href="./kids.html">Kids</a>
+    <a href="./aboutus.html">About Us</a>
+
+    <!-- Buttons to hide/show -->
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="sign up.html" id="signupBtn">Sign Up</a>
+    <a href="#" id="logoutBtn" onclick="logout()">Logout</a>
+  </nav>
+  <marquee behavior="scroll" direction="left">🔥 Flash Sale! Get 50% OFF on all Electronics — Today Only! 🔥</marquee>
+  <!-- search box  -->
+  <div class="search-bar">
+    <input type="text" placeholder="Search for products...">
+    <input type="submit" value="Search">
+
+    <!-- User Links and Cart -->
+    <div class="user-links">
+      <a href="#" class="user-link">
+        Hello, Sign In<br>
+        <strong>Accounts & Lists</strong>
+      </a>
+      <a href="#" class="user-link">
+        Returns<br>
+        <strong>& Orders</strong>
+      </a>
+      <a href="#" class="cart-link">
+
+        Cart
+      </a>
+    </div>
+  </div>
+  </div>
+  <section class="about-section">
+    <h2>About Us</h2>
+    <p>
+      Welcome to <strong>E-Shopping Website</strong> – your one-stop destination for online shopping.
+      We are committed to providing a smooth, secure, and enjoyable shopping experience for all our users.
+    </p>
+    <p>
+      Our platform offers a wide variety of products such as clothing, electronics, furniture, and items for kids.
+      We aim to deliver quality products at affordable prices and ensure customer satisfaction with every purchase.
+    </p>
+    <p>
+      At <strong>E-Shopping Website</strong>, we believe shopping should be convenient and fun.
+      Thank you for choosing us — where shopping meets comfort and trust!
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 E-Shopping Website | All Rights Reserved</p>
+  </footer>
+  <script>
+    window.onload = function () {
+      let loggedIn = localStorage.getItem("isLoggedIn");
+      let nav = document.getElementById("navbar");
+
+      if (loggedIn === "true") {
+        nav.style.display = "block";
+      } else {
+        nav.style.display = "none";
+        // ✅ Auto redirect to login if user tries to open pages without login
+        window.location.href = "login.html";
+      }
+    };
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      window.location.href = "login.html";
+    }
+  </script>
+
+
+</body>

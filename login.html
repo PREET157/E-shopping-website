@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Simple Login Page</title>
+<link rel="stylesheet" href="style.css">
+<style>
+
+  .login-container {
+    background-color: white;
+    width: 350px;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    text-align: center;
+    margin-top: 100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  label {
+    text-align: left;
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  .error {
+    color: red;
+    height: 15px;
+    margin-bottom: 10px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background: #232323;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ✅ FIXED NAVBAR -->
+ <nav id="navbar">
+    <a href="./main1.html">Home</a>
+    <a href="./Men.html">Men</a>
+    <a href="./Women.html">Women</a>
+    <a href="./kids.html">Kids</a>
+    <a href="./aboutus.html">About Us</a>
+
+    <!-- Buttons to hide/show -->
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="sign up.html" id="signupBtn">Sign Up</a>
+    <a href="#" id="logoutBtn" onclick="logout()">Logout</a>
+</nav>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    <form id="loginForm" onsubmit="return validateForm()">
+
+        <label>Username</label>
+        <input type="text" id="user_name">
+
+        <label>Password</label>
+        <input type="password" id="user_pass">
+
+        <div class="error" id="error"></div>
+
+        <button type="submit">Login</button>
+
+    </form>
+</div>
+<script>
+function updateNavbar() {
+    let loggedIn = localStorage.getItem("isLoggedIn");
+
+    let loginBtn = document.getElementById("loginBtn");
+    let signupBtn = document.getElementById("signupBtn");
+    let logoutBtn = document.getElementById("logoutBtn");
+
+    if (loggedIn === "true") {
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+    } else {
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+    }
+}
+
+window.onload = updateNavbar;
+/* ✅ Validate Login */
+function validateForm() {
+    let user = document.getElementById("user_name").value.trim();
+    let pass = document.getElementById("user_pass").value.trim();
+    let error = document.getElementById("error");
+
+    if (user === "" || pass === "") {
+        error.textContent = "Please fill all fields!";
+        return false;
+    }
+
+    localStorage.setItem("isLoggedIn", "true");
+
+    alert("Login Successful!");
+    window.location.href = "main1.html";
+    return false;
+}
+
+function logout() {
+    localStorage.removeItem("isLoggedIn");
+    alert("Logged out!");
+    window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

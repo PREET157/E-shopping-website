@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    h2 {
+  text-align: center;
+  color: #333;
+    }
+table {  
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: center;
+}
+
+th {
+  background-color: #5c5c5d;
+  color: white;
+}
+
+tr:hover {
+  background-color: #f9f9f9;
+}
+
+h1 .heading{
+  text-align: center;
+  background:rgb(92, 92, 92);
+  color: white;
+  padding: 50px 100px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+}
+
+section .list{
+  background: #ffffff;
+  width: 85%;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+/* ---------- List Styling ---------- */
+ul {
+  list-style-type: square;
+  margin-left: 40px;
+}
+
+ol {
+  margin-left: 40px;
+  counter-reset: step;
+}
+
+ol li {
+  padding: 8px 0;
+  transition: color 0.3s;
+}
+
+ol li:hover {
+  color: #a7aaac;
+}
+
+dl {
+  margin-left: 40px;
+}
+
+dt {
+  font-weight: bold;
+  color: #747373;
+  margin-top: 8px;
+}
+
+dd {
+  margin-bottom: 10px;
+  color: #555;
+}
+/* ---------- Nested List Styling ---------- */
+.nested-list ul {
+  list-style-type: circle;
+  margin-left: 30px;
+}
+
+.nested-list li {
+  margin-bottom: 5px;
+}
+
+.nested-list ul li {
+  color: #343434;
+  transition: transform 0.2s ease;
+}
+.nested-list ul li:hover {
+  color: #9f5353;
+  transform: translateX(5px);
+}
+
+</style>
+ 
+</head>
+<body>
+    <nav id="navbar">
+    <a href="./main1.html">Home</a>
+    <a href="./Men.html">Men</a>
+    <a href="./Women.html">Women</a>
+    <a href="./kids.html">Kids</a>
+    <a href="./aboutus.html">About Us</a>
+
+    <!-- Buttons to hide/show -->
+    <a href="login.html" id="loginBtn">Login</a>
+    <a href="sign up.html" id="signupBtn">Sign Up</a>
+    <a href="#" id="logoutBtn" onclick="logout()">Logout</a>
+</nav>
+
+    <marquee behavior="scroll" direction="left">🔥 Flash Sale! Get 50% OFF on all Electronics — Today Only! 🔥</marquee>
+        <!-- search box  -->
+       <div class="search-bar">
+        <input type="text" placeholder="Search for products...">
+        <input type="submit" value="Search">
+
+          <!-- User Links and Cart -->
+            <div class="user-links">
+                <a href="#" class="user-link">
+                    Hello, Sign In<br>
+                    <strong>Accounts & Lists</strong>
+                </a>
+                <a href="#" class="user-link">
+                    Returns<br>
+                    <strong>& Orders</strong>
+                </a>
+                <a href="#" class="cart-link">
+                    Cart
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CATEGORY SLIDER ==================== -->
+  <section class="categories">
+    <h2><b>Shop by Category</h2>
+    <div class="category-scroll">
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1622519407650-3df9883f76a5?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=464" alt="Men">
+        <p>Men</p>
+      </div>
+      <div class="category">
+        <img src="https://plus.unsplash.com/premium_photo-1689371952452-c88c72464115?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8d29tZW4lMjBmYXNoaW9ufGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="Women">
+        <p>Women</p>
+      </div>
+      <div class="category">
+        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8ZWxlY3Ryb25pY3N8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="Electronics">
+        <p>Electronics</p>
+      </div>
+      <div class="category">
+        <img src="https://plus.unsplash.com/premium_photo-1670076513880-f58e3c377903?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8ZnVybml0dXJlfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="Furniture">
+        <p>Furniture</p>
+      </div>
+      <div class="category">
+        <img src="https://media.istockphoto.com/id/1725753870/photo/young-sportsman-running-up-steps-outdoors-in-berlin.webp?a=1&b=1&s=612x612&w=0&k=20&c=LNO2VaUgs4WH2rjVZtXNCPv6IMiVq9UrC8lhWXbefds=" alt="Sports">
+        <p>Sports</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRODUCT SECTIONS ==================== -->
+  
+  <section class="product-section">
+    <h2>Trending in Men's Fashion</h2>
+  
+    <div class="product-grid">
+      <div class="product"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600" alt=""><p>Casual Shirt - ₹899</p></div>
+      <div class="product"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=600" alt=""><p>Jacket - ₹1499</p></div>
+      <div class="product"><img src="https://images.unsplash.com/photo-1578693082747-50c396cacd81?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGplYW5zJTIwZmFzaGlvbnxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt=""><p>Jeans - ₹1299</p></div>
+      <div class="product"><img src="https://images.unsplash.com/photo-1759572095329-1dcf9522762b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1374" alt=""><p>T-Shirt - ₹499</p></div>
+    </div>
+  </section>  
+
+  <section class="product-section">
+    <h2>Top Electronics</h2>
+    <div class="product-grid">
+      <div class="product"><img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600" alt=""><p>Smartphone - ₹24,999</p></div>
+      <div class="product"><img src="https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aGVhZHBob25lc3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt=""><p>Headphones - ₹1,299</p></div>
+      <div class="product"><img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGxhcHRvcHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt=""><p>Laptop - ₹55,999</p></div>
+      <div class="product"><img src="https://images.unsplash.com/photo-1660844817855-3ecc7ef21f12?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c21hcnR3YXRjaHxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" alt=""><p>Smartwatch - ₹3,999</p></div>
+    </div>
+  </section>
+  <h2>Product Comparison Table</h2>
+
+<table>
+  <tr>
+    <th>Feature</th>
+    <th>Smart Watch</th>
+    <th>Fitness Band</th>
+    <th>Smartphone</th>
+  </tr>
+  <tr>
+    <td>Price</td>
+    <td>$45</td>
+    <td>$30</td>
+    <td>$150</td>
+  </tr>
+  <tr>
+    <td>Battery Life</td>
+    <td>3 Days</td>
+    <td>5 Days</td>
+    <td>2 Days</td>
+  </tr>
+  <tr>
+    <td>Display</td>
+    <td>1.5" AMOLED</td>
+    <td>1.2" LCD</td>
+    <td>6.1" OLED</td>
+  </tr>
+  <tr>
+    <td>Water Resistant</td>
+    <td>Yes</td>
+    <td>Yes</td>
+    <td>No</td>
+  </tr>
+  <tr>
+    <td>Warranty</td>
+    <td>1 Year</td>
+    <td>6 Months</td>
+    <td>1 Year</td>
+  </tr>
+</table>
+<h1 style="margin: 50px;">🛒<u> E-Shopping Categories & Features</u></h1>
+
+<!-- 1️⃣ Unordered List -->
+<section class="list">
+  <h2>Product Categories </h2>
+  <ul>
+    <li>Men’s Fashion</li>
+    <li>Women’s Fashion</li>
+    <li>Electronics</li>
+    <li>Home & Furniture</li>
+    <li>Kids Section</li>
+  </ul>
+</section>
+
+<!-- 2️⃣ Ordered List -->
+<section class="list">
+  <h2>Steps to Place an Order</h2>
+  <ol>
+    <li>Browse your favorite category.</li>
+    <li>Select a product and click “Add to Cart.”</li>
+    <li>Proceed to Checkout.</li>
+    <li>Enter shipping details.</li>
+    <li>Complete the payment.</li>
+    <li>Receive confirmation and tracking info.</li>
+  </ol>
+</section>
+
+<!-- 3️⃣ Description List -->
+<section class="list">
+  <h2>Site Features</h2>
+  <dl>
+    <dt>Free Shipping</dt>
+    <dd>Enjoy free delivery on orders above $50.</dd>
+
+    <dt>24/7 Support</dt>
+    <dd>Our customer service is available anytime.</dd>
+
+    <dt>Easy Returns</dt>
+    <dd>Return products within 7 days if not satisfied.</dd>
+
+    <dt>Secure Payments</dt>
+    <dd>We ensure your transactions are 100% safe.</dd>
+  </dl>
+</section>
+
+<!-- 4️⃣ Nested List -->
+<section class="nested-list list">
+  <h2>Offers by Category (Nested List)</h2>
+  <ul>
+    <li>Men’s Fashion
+      <ul>
+        <li>Flat 30% Off on T-Shirts</li>
+        <li>Buy 2 Get 1 Free on Jeans</li>
+      </ul>
+    </li>
+    <li>Electronics
+      <ul>
+        <li>Up to 40% Off on Laptops</li>
+        <li>10% Extra Discount on Smartphones</li>
+      </ul>
+    </li>
+    <li>Home & Furniture
+      <ul>
+        <li>25% Off on Sofas</li>
+        <li>Buy 1 Get 1 Free on Lamps</li>
+      </ul>
+    </li>
+  </ul>
+</section>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <p>© 2025 E-Shopping Website | All Rights Reserved.</p>
+  </footer>
+ <script>
+function updateNavbar() {
+    let loggedIn = localStorage.getItem("isLoggedIn");
+
+    let loginBtn = document.getElementById("loginBtn");
+    let signupBtn = document.getElementById("signupBtn");
+    let logoutBtn = document.getElementById("logoutBtn");
+
+    if (loggedIn === "true") {
+        // ✅ User logged in → hide login/signup
+        loginBtn.style.display = "none";
+        signupBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+    } else {
+        // ✅ User logged out → show login/signup
+        loginBtn.style.display = "inline-block";
+        signupBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+    }
+}
+
+window.onload = updateNavbar;
+
+// ✅ Logout function
+function logout() {
+    localStorage.removeItem("isLoggedIn");
+    alert("Logged out!");
+    window.location.href = "login.html";
+}
+</script>
+
+
+
+</body>
+</html>
